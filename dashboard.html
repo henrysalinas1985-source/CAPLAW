@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Gestion | Felipe Abogado</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1923;--bg2:#1a2744;--bg3:#243352;--gold:#c9a84c;--gold-l:#d4b96a;--white:#fff;--g3:#dee2e6;--g4:#ced4da;--g5:#adb5bd;--g6:#6c757d;--text:#c8cdd5;--r:10px;--tr:all .3s ease}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* LOGIN */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0f1923,#1a2744)}
+.login-box{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:3rem;width:100%;max-width:400px;text-align:center}
+.login-box h1{color:var(--gold);font-size:1.5rem;margin-bottom:.5rem}
+.login-box p{color:var(--g5);font-size:.9rem;margin-bottom:2rem}
+.login-box .logo-icon{font-size:3rem;color:var(--gold);margin-bottom:1rem}
+.login-field{margin-bottom:1rem;text-align:left}
+.login-field label{display:block;color:var(--g4);font-size:.85rem;margin-bottom:.4rem;font-weight:500}
+.login-field input{width:100%;padding:.8rem 1rem;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--white);font-size:.95rem}
+.login-field input:focus{outline:none;border-color:var(--gold)}
+.login-btn{width:100%;padding:.9rem;background:var(--gold);color:var(--bg);border:none;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:1rem;transition:var(--tr)}
+.login-btn:hover{background:var(--gold-l)}
+.login-error{color:#e74c3c;font-size:.85rem;margin-top:.8rem;display:none}
+.login-back{display:inline-block;margin-top:1.5rem;color:var(--g5);font-size:.85rem;text-decoration:none}
+.login-back:hover{color:var(--gold)}
+/* APP LAYOUT */
+.app-wrap{display:none;height:100vh;overflow:hidden}
+.app-wrap.active{display:flex}
+.sidebar{width:260px;background:var(--bg2);border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;flex-shrink:0;transition:var(--tr)}
+.sidebar-header{padding:1.5rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:.6rem}
+.sidebar-header i{color:var(--gold);font-size:1.3rem}
+.sidebar-header span{color:var(--white);font-size:1.1rem;font-weight:600}
+.sidebar-header strong{color:var(--gold)}
+.sidebar-nav{flex:1;padding:1rem 0}
+.nav-item{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.5rem;color:var(--g5);font-size:.9rem;cursor:pointer;transition:var(--tr);border-left:3px solid transparent}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.03)}
+.nav-item.active{color:var(--gold);background:rgba(201,168,76,.08);border-left-color:var(--gold)}
+.nav-item i{width:20px;text-align:center}
+.sidebar-footer{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.05)}
+.sidebar-user{display:flex;align-items:center;gap:.8rem}
+.user-avatar{width:36px;height:36px;background:rgba(201,168,76,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem}
+.user-info span{display:block;color:var(--white);font-size:.85rem;font-weight:500}
+.user-info small{color:var(--g6);font-size:.75rem}
+.logout-btn{display:flex;align-items:center;gap:.5rem;color:var(--g6);font-size:.85rem;cursor:pointer;margin-top:.8rem;background:none;border:none;font-family:inherit;transition:var(--tr)}
+.logout-btn:hover{color:#e74c3c}
+/* MAIN CONTENT */
+.main-content{flex:1;overflow-y:auto;background:var(--bg)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:var(--bg2);border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:0;z-index:10}
+.top-bar h2{color:var(--white);font-size:1.2rem;font-weight:600}
+.top-bar-actions{display:flex;align-items:center;gap:1rem}
+.top-bar-actions .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--g5);cursor:pointer;background:none;transition:var(--tr)}
+.top-bar-actions .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.mobile-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.3rem;cursor:pointer}
+.content-area{padding:2rem}
+/* PANELS */
+.panel{display:none}
+.panel.active{display:block}
+/* DASHBOARD CARDS */
+.dash-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:2rem}
+.dash-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:1.5rem;transition:var(--tr)}
+.dash-card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-2px)}
+.dash-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.dash-card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.dash-card-icon.blue{background:rgba(59,130,246,.15);color:#3b82f6}
+.dash-card-icon.green{background:rgba(34,197,94,.15);color:#22c55e}
+.dash-card-icon.purple{background:rgba(168,85,247,.15);color:#a855f7}
+.dash-card-icon.gold{background:rgba(201,168,76,.15);color:var(--gold)}
+.dash-card-trend{font-size:.8rem;padding:.2rem .6rem;border-radius:50px}
+.dash-card-trend.up{background:rgba(34,197,94,.1);color:#22c55e}
+.dash-card-trend.down{background:rgba(239,68,68,.1);color:#ef4444}
+.dash-card h3{font-size:1.8rem;color:var(--white);font-weight:700;margin-bottom:.2rem}
+.dash-card p{color:var(--g6);font-size:.85rem}
+/* TABLE */
+.data-table-wrap{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);overflow:hidden;margin-bottom:2rem}
+.table-header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.table-header h3{color:var(--white);font-size:1rem}
+.add-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.2rem;background:var(--gold);color:var(--bg);border:none;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--tr)}
+.add-btn:hover{background:var(--gold-l)}
+table{width:100%;border-collapse:collapse}
+thead th{padding:.8rem 1.5rem;text-align:left;color:var(--g5);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.05)}
+tbody td{padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.03);font-size:.9rem;color:var(--text)}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.status-badge{display:inline-block;padding:.2rem .8rem;border-radius:50px;font-size:.78rem;font-weight:500}
+.status-badge.active{background:rgba(34,197,94,.12);color:#22c55e}
+.status-badge.pending{background:rgba(234,179,8,.12);color:#eab308}
+.status-badge.closed{background:rgba(107,114,128,.12);color:#6b7280}
+.status-badge.urgent{background:rgba(239,68,68,.12);color:#ef4444}
+.action-btns{display:flex;gap:.4rem}
+.action-btns button{width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:none;color:var(--g5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:var(--tr)}
+.action-btns button:hover{border-color:var(--gold);color:var(--gold)}
+.action-btns button.del:hover{border-color:#ef4444;color:#ef4444}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);width:100%;max-width:500px;padding:2rem;max-height:90vh;overflow-y:auto}
+.modal h3{color:var(--white);font-size:1.1rem;margin-bottom:1.5rem}
+.modal-field{margin-bottom:1rem}
+.modal-field label{display:block;color:var(--g4);font-size:.85rem;margin-bottom:.4rem;font-weight:500}
+.modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:.7rem .9rem;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--white);font-size:.9rem;font-family:inherit}
+.modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{outline:none;border-color:var(--gold)}
+.modal-field select option{background:var(--bg);color:var(--white)}
+.modal-actions{display:flex;gap:.8rem;margin-top:1.5rem}
+.modal-actions .save-btn{flex:1;padding:.7rem;background:var(--gold);color:var(--bg);border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:var(--tr)}
+.modal-actions .save-btn:hover{background:var(--gold-l)}
+.modal-actions .cancel-btn{flex:1;padding:.7rem;background:transparent;color:var(--g5);border:1px solid rgba(255,255,255,.1);border-radius:8px;cursor:pointer;transition:var(--tr)}
+.modal-actions .cancel-btn:hover{border-color:var(--gold);color:var(--gold)}
+/* CALENDAR */
+.calendar-wrap{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:1.5rem}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.cal-header h3{color:var(--white);font-size:1.1rem}
+.cal-nav{display:flex;gap:.5rem}
+.cal-nav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--g5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.cal-nav button:hover{border-color:var(--gold);color:var(--gold)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-name{text-align:center;padding:.5rem;color:var(--gold);font-size:.75rem;font-weight:600;text-transform:uppercase}
+.cal-day{text-align:center;padding:.7rem .5rem;border-radius:6px;font-size:.85rem;color:var(--g5);cursor:pointer;transition:var(--tr)}
+.cal-day:hover{background:rgba(201,168,76,.1);color:var(--white)}
+.cal-day.today{background:var(--gold);color:var(--bg);font-weight:600}
+.cal-day.other{color:var(--g6);opacity:.4}
+.cal-day.has-event{position:relative}
+.cal-day.has-event::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--gold);border-radius:50%}
+.cal-events{margin-top:1.5rem}
+.cal-event{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;background:var(--bg);border-radius:8px;margin-bottom:.5rem;border-left:3px solid var(--gold)}
+.cal-event-time{color:var(--gold);font-size:.8rem;font-weight:600;min-width:50px}
+.cal-event-title{color:var(--white);font-size:.9rem}
+/* DOCUMENTS */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.doc-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:1.5rem;transition:var(--tr);cursor:pointer}
+.doc-card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-2px)}
+.doc-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.doc-icon.pdf{background:rgba(239,68,68,.12);color:#ef4444}
+.doc-icon.doc{background:rgba(59,130,246,.12);color:#3b82f6}
+.doc-icon.xls{background:rgba(34,197,94,.12);color:#22c55e}
+.doc-icon.img{background:rgba(168,85,247,.12);color:#a855f7}
+.doc-card h4{color:var(--white);font-size:.95rem;margin-bottom:.3rem}
+.doc-card p{color:var(--g6);font-size:.8rem}
+.empty-state{text-align:center;padding:3rem;color:var(--g6)}
+.empty-state i{font-size:3rem;margin-bottom:1rem;color:var(--g5)}
+.empty-state p{font-size:.95rem}
+.search-box{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:8px;max-width:250px}
+.search-box i{color:var(--g6)}
+.search-box input{background:none;border:none;color:var(--white);font-size:.85rem;outline:none;width:100%}
+/* RESPONSIVE */
+@media(max-width:1024px){.dash-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+.sidebar{position:fixed;left:-260px;top:0;height:100vh;z-index:50;transition:left .3s ease}
+.sidebar.open{left:0}
+.mobile-toggle{display:block}
+.dash-cards{grid-template-columns:1fr}
+.content-area{padding:1rem}
+table{font-size:.8rem}
+thead th,tbody td{padding:.6rem .8rem}
+}
+</style>
+</head>
+<body>
+<div class="login-wrap" id="loginScreen">
+<div class="login-box">
+<div class="logo-icon"><i class="fas fa-gavel"></i></div>
+<h1>Panel de Gesti&oacute;n</h1>
+<p>Accede a tu panel de administraci&oacute;n</p>
+<div class="login-field"><label>Usuario</label><input type="text" id="loginUser" placeholder="Usuario" autocomplete="username"></div>
+<div class="login-field"><label>Contrase&ntilde;a</label><input type="password" id="loginPass" placeholder="Contrase&ntilde;a" autocomplete="current-password"></div>
+<button class="login-btn" id="loginBtn">Iniciar Sesi&oacute;n</button>
+<div class="login-error" id="loginError">Usuario o contrase&ntilde;a incorrectos</div>
+<a href="index.html" class="login-back"><i class="fas fa-arrow-left"></i> Volver al sitio web</a>
+</div>
+</div>
+<div class="app-wrap" id="appWrap">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-header"><i class="fas fa-gavel"></i><span>Felipe <strong>Abogado</strong></span></div>
+<nav class="sidebar-nav">
+<div class="nav-item active" data-panel="dashboard"><i class="fas fa-th-large"></i>Resumen</div>
+<div class="nav-item" data-panel="clients"><i class="fas fa-users"></i>Clientes</div>
+<div class="nav-item" data-panel="cases"><i class="fas fa-briefcase"></i>Casos</div>
+<div class="nav-item" data-panel="calendar"><i class="fas fa-calendar-alt"></i>Calendario</div>
+<div class="nav-item" data-panel="documents"><i class="fas fa-folder-open"></i>Documentos</div>
+</nav>
+<div class="sidebar-footer">
+<div class="sidebar-user"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-info"><span>Felipe Abogado</span><small>Administrador</small></div></div>
+<button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesi&oacute;n</button>
+</div>
+</aside>
+<div class="main-content">
+<div class="top-bar">
+<div style="display:flex;align-items:center;gap:1rem"><button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button><h2 id="panelTitle">Resumen</h2></div>
+<div class="top-bar-actions"><div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Buscar..." id="globalSearch"></div><button class="icon-btn"><i class="fas fa-bell"></i></button></div>
+</div>
+<div class="content-area">
+<div class="panel active" id="panel-dashboard">
+<div class="dash-cards">
+<div class="dash-card"><div class="dash-card-header"><div class="dash-card-icon blue"><i class="fas fa-users"></i></div><span class="dash-card-trend up"><i class="fas fa-arrow-up"></i> 12%</span></div><h3 id="totalClients">0</h3><p>Total Clientes</p></div>
+<div class="dash-card"><div class="dash-card-header"><div class="dash-card-icon green"><i class="fas fa-briefcase"></i></div><span class="dash-card-trend up"><i class="fas fa-arrow-up"></i> 8%</span></div><h3 id="activeCases">0</h3><p>Casos Activos</p></div>
+<div class="dash-card"><div class="dash-card-header"><div class="dash-card-icon purple"><i class="fas fa-check-circle"></i></div><span class="dash-card-trend up"><i class="fas fa-arrow-up"></i> 5%</span></div><h3 id="resolvedCases">0</h3><p>Casos Resueltos</p></div>
+<div class="dash-card"><div class="dash-card-header"><div class="dash-card-icon gold"><i class="fas fa-calendar"></i></div><span class="dash-card-trend down"><i class="fas fa-arrow-down"></i> 2</span></div><h3 id="pendingEvents">3</h3><p>Citas Pendientes</p></div>
+</div>
+<div class="data-table-wrap"><div class="table-header"><h3>Actividad Reciente</h3></div>
+<table><thead><tr><th>Cliente</th><th>Caso</th><th>Estado</th><th>Fecha</th></tr></thead>
+<tbody id="recentActivity"></tbody></table></div>
+</div>
+<div class="panel" id="panel-clients">
+<div class="data-table-wrap"><div class="table-header"><h3>Gesti&oacute;n de Clientes</h3><button class="add-btn" id="addClientBtn"><i class="fas fa-plus"></i> Nuevo Cliente</button></div>
+<table><thead><tr><th>Nombre</th><th>Email</th><th>Tel&eacute;fono</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody id="clientsTable"></tbody></table></div>
+</div>
+<div class="panel" id="panel-cases">
+<div class="data-table-wrap"><div class="table-header"><h3>Seguimiento de Casos</h3><button class="add-btn" id="addCaseBtn"><i class="fas fa-plus"></i> Nuevo Caso</button></div>
+<table><thead><tr><th>Caso</th><th>Cliente</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody id="casesTable"></tbody></table></div>
+</div>
+<div class="panel" id="panel-calendar">
+<div class="calendar-wrap">
+<div class="cal-header"><h3 id="calMonthYear"></h3><div class="cal-nav"><button id="calPrev"><i class="fas fa-chevron-left"></i></button><button id="calToday">Hoy</button><button id="calNext"><i class="fas fa-chevron-right"></i></button></div></div>
+<div class="cal-grid" id="calGrid"></div>
+<div class="cal-events" id="calEvents"></div>
+</div>
+</div>
+<div class="panel" id="panel-documents">
+<div class="table-header" style="background:var(--bg2);border-radius:var(--r);padding:1.2rem 1.5rem;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,.05)"><h3>Documentos</h3></div>
+<div class="doc-grid" id="docGrid"></div>
+</div>
+</div></div></div>
+<div class="modal-overlay" id="clientModal"><div class="modal">
+<h3 id="clientModalTitle">Nuevo Cliente</h3>
+<div class="modal-field"><label>Nombre</label><input type="text" id="clientName"></div>
+<div class="modal-field"><label>Email</label><input type="email" id="clientEmail"></div>
+<div class="modal-field"><label>Tel&eacute;fono</label><input type="tel" id="clientPhone"></div>
+<div class="modal-field"><label>Estado</label><select id="clientStatus"><option value="active">Activo</option><option value="pending">Pendiente</option><option value="closed">Inactivo</option></select></div>
+<div class="modal-field"><label>Notas</label><textarea id="clientNotes" rows="3"></textarea></div>
+<div class="modal-actions"><button class="save-btn" id="saveClientBtn">Guardar</button><button class="cancel-btn" id="cancelClientBtn">Cancelar</button></div>
+</div></div>
+<div class="modal-overlay" id="caseModal"><div class="modal">
+<h3 id="caseModalTitle">Nuevo Caso</h3>
+<div class="modal-field"><label>Caso</label><input type="text" id="caseTitle"></div>
+<div class="modal-field"><label>Cliente</label><select id="caseClient"></select></div>
+<div class="modal-field"><label>Tipo</label><select id="caseType"><option value="Civil">Civil</option><option value="Penal">Penal</option><option value="Mercantil">Mercantil</option><option value="Familiar">Familiar</option><option value="Laboral">Laboral</option><option value="Administrativo">Administrativo</option></select></div>
+<div class="modal-field"><label>Estado</label><select id="caseStatus"><option value="active">Activo</option><option value="pending">Pendiente</option><option value="urgent">Urgente</option><option value="closed">Cerrado</option></select></div>
+<div class="modal-field"><label>Descripci&oacute;n</label><textarea id="caseDesc" rows="3"></textarea></div>
+<div class="modal-actions"><button class="save-btn" id="saveCaseBtn">Guardar</button><button class="cancel-btn" id="cancelCaseBtn">Cancelar</button></div>
+</div></div>
+
+<script>
+(function(){
+/* ===== DATA LAYER (localStorage) ===== */
+function getData(key, fallback) {
+    try { var d = localStorage.getItem('fa_' + key); return d ? JSON.parse(d) : fallback; }
+    catch(e) { return fallback; }
+}
+function setData(key, val) { localStorage.setItem('fa_' + key, JSON.stringify(val)); }
+
+var sampleClients = [
+    {id:1,name:'Maria Garcia Lopez',email:'maria@email.com',phone:'+34 612 345 678',status:'active',notes:'Cliente desde 2020'},
+    {id:2,name:'Carlos Rodriguez',email:'carlos@email.com',phone:'+34 623 456 789',status:'active',notes:'Caso laboral en curso'},
+    {id:3,name:'Ana Martinez Ruiz',email:'ana@email.com',phone:'+34 634 567 890',status:'pending',notes:'Consulta inicial pendiente'},
+    {id:4,name:'Pedro Sanchez Gil',email:'pedro@email.com',phone:'+34 645 678 901',status:'closed',notes:'Caso resuelto favorablemente'},
+    {id:5,name:'Laura Fernandez',email:'laura@email.com',phone:'+34 656 789 012',status:'active',notes:'Divorcio en tramite'}
+];
+var sampleCases = [
+    {id:1,title:'Herencia Martinez',clientId:1,type:'Civil',status:'active',desc:'Reparto de herencia familiar'},
+    {id:2,title:'Despido improcedente',clientId:2,type:'Laboral',status:'active',desc:'Reclamacion por despido'},
+    {id:3,title:'Constitucion SL',clientId:3,type:'Mercantil',status:'pending',desc:'Nueva sociedad limitada'},
+    {id:4,title:'Custodia compartida',clientId:5,type:'Familiar',status:'urgent',desc:'Acuerdo de custodia'},
+    {id:5,title:'Recurso administrativo',clientId:4,type:'Administrativo',status:'closed',desc:'Recurso contra sancion'}
+];
+var sampleDocs = [
+    {name:'Contrato_Martinez.pdf',type:'pdf',date:'15 Ene 2024',size:'2.4 MB'},
+    {name:'Demanda_Rodriguez.docx',type:'doc',date:'22 Feb 2024',size:'1.1 MB'},
+    {name:'Facturacion_Q1.xlsx',type:'xls',date:'01 Mar 2024',size:'856 KB'},
+    {name:'Escritura_Propiedad.pdf',type:'pdf',date:'10 Mar 2024',size:'5.2 MB'},
+    {name:'Poder_Notarial.pdf',type:'pdf',date:'18 Mar 2024',size:'1.8 MB'},
+    {name:'Informe_Pericial.docx',type:'doc',date:'25 Mar 2024',size:'3.1 MB'},
+    {name:'Presupuesto_2024.xlsx',type:'xls',date:'01 Abr 2024',size:'420 KB'},
+    {name:'Foto_Evidencia.jpg',type:'img',date:'05 Abr 2024',size:'4.7 MB'}
+];
+var calEvents = [
+    {day:5,time:'10:00',title:'Consulta - Maria Garcia'},
+    {day:12,time:'11:30',title:'Juicio - Caso Rodriguez'},
+    {day:18,time:'09:00',title:'Firma notarial'},
+    {day:22,time:'16:00',title:'Reunion con cliente'},
+    {day:28,time:'12:00',title:'Vista oral - Juzgado 5'}
+];
+
+if (!getData('clients', null)) setData('clients', sampleClients);
+if (!getData('cases', null)) setData('cases', sampleCases);
+
+var clients = getData('clients', sampleClients);
+var cases = getData('cases', sampleCases);
+var editingClientId = null;
+var editingCaseId = null;
+var calMonth, calYear;
+
+/* ===== LOGIN ===== */
+var loginScreen = document.getElementById('loginScreen');
+var appWrap = document.getElementById('appWrap');
+var loginBtn = document.getElementById('loginBtn');
+var loginError = document.getElementById('loginError');
+var loginUser = document.getElementById('loginUser');
+var loginPass = document.getElementById('loginPass');
+
+if (getData('loggedIn', false)) { loginScreen.style.display='none'; appWrap.classList.add('active'); initApp(); }
+
+loginBtn.addEventListener('click', doLogin);
+loginPass.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+loginUser.addEventListener('keydown', function(e){ if(e.key==='Enter') loginPass.focus(); });
+
+function doLogin(){
+    var u = loginUser.value.trim();
+    var p = loginPass.value;
+    if (u === 'felipe' && p === 'abogado123') {
+        loginError.style.display='none';
+        setData('loggedIn', true);
+        loginScreen.style.display='none';
+        appWrap.classList.add('active');
+        initApp();
+    } else {
+        loginError.style.display='block';
+        loginPass.value='';
+    }
+}
+
+document.getElementById('logoutBtn').addEventListener('click', function(){
+    setData('loggedIn', false);
+    loginScreen.style.display='';
+    appWrap.classList.remove('active');
+    loginUser.value=''; loginPass.value='';
+    loginError.style.display='none';
+});
+
+/* ===== NAV ===== */
+var navItems = document.querySelectorAll('.nav-item');
+var panels = document.querySelectorAll('.panel');
+var panelTitle = document.getElementById('panelTitle');
+var titles = {dashboard:'Resumen',clients:'Clientes',cases:'Casos',calendar:'Calendario',documents:'Documentos'};
+
+navItems.forEach(function(item){
+    item.addEventListener('click', function(){
+        var p = this.getAttribute('data-panel');
+        navItems.forEach(function(n){ n.classList.remove('active'); });
+        this.classList.add('active');
+        panels.forEach(function(panel){ panel.classList.remove('active'); });
+        document.getElementById('panel-'+p).classList.add('active');
+        panelTitle.textContent = titles[p] || p;
+        sidebar.classList.remove('open');
+    });
+});
+
+/* Mobile toggle */
+var sidebar = document.getElementById('sidebar');
+document.getElementById('mobileToggle').addEventListener('click', function(){ sidebar.classList.toggle('open'); });
+
+/* ===== INIT APP ===== */
+function initApp(){
+    renderDashboard();
+    renderClients();
+    renderCases();
+    renderCalendar();
+    renderDocuments();
+}
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+    document.getElementById('totalClients').textContent = clients.length;
+    var ac = cases.filter(function(c){return c.status==='active'||c.status==='urgent';}).length;
+    var rc = cases.filter(function(c){return c.status==='closed';}).length;
+    document.getElementById('activeCases').textContent = ac;
+    document.getElementById('resolvedCases').textContent = rc;
+    var tbody = document.getElementById('recentActivity');
+    var html = '';
+    var recent = cases.slice(-5).reverse();
+    recent.forEach(function(cs){
+        var cl = clients.find(function(c){return c.id===cs.clientId;});
+        var name = cl ? cl.name : 'N/A';
+        var statusClass = cs.status;
+        var statusText = {active:'Activo',pending:'Pendiente',urgent:'Urgente',closed:'Cerrado'}[cs.status]||cs.status;
+        html += '<tr><td>'+name+'</td><td>'+cs.title+'</td><td><span class="status-badge '+statusClass+'">'+statusText+'</span></td><td>'+new Date().toLocaleDateString('es-ES')+'</td></tr>';
+    });
+    if(!html) html='<tr><td colspan="4" style="text-align:center;color:var(--g6);padding:2rem">No hay actividad reciente</td></tr>';
+    tbody.innerHTML = html;
+}
+
+/* ===== CLIENTS CRUD ===== */
+function renderClients(){
+    var tbody = document.getElementById('clientsTable');
+    var html = '';
+    clients.forEach(function(c){
+        var statusText = {active:'Activo',pending:'Pendiente',closed:'Inactivo'}[c.status]||c.status;
+        html += '<tr><td><strong style="color:var(--white)">'+c.name+'</strong></td><td>'+c.email+'</td><td>'+c.phone+'</td><td><span class="status-badge '+c.status+'">'+statusText+'</span></td><td><div class="action-btns"><button onclick="editClient('+c.id+')" title="Editar"><i class="fas fa-edit"></i></button><button class="del" onclick="deleteClient('+c.id+')" title="Eliminar"><i class="fas fa-trash"></i></button></div></td></tr>';
+    });
+    if(!html) html='<tr><td colspan="5" style="text-align:center;color:var(--g6);padding:2rem">No hay clientes registrados</td></tr>';
+    tbody.innerHTML = html;
+}
+
+document.getElementById('addClientBtn').addEventListener('click', function(){
+    editingClientId = null;
+    document.getElementById('clientModalTitle').textContent='Nuevo Cliente';
+    document.getElementById('clientName').value='';
+    document.getElementById('clientEmail').value='';
+    document.getElementById('clientPhone').value='';
+    document.getElementById('clientStatus').value='active';
+    document.getElementById('clientNotes').value='';
+    document.getElementById('clientModal').classList.add('active');
+});
+
+document.getElementById('cancelClientBtn').addEventListener('click', function(){ document.getElementById('clientModal').classList.remove('active'); });
+document.getElementById('clientModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('active'); });
+
+document.getElementById('saveClientBtn').addEventListener('click', function(){
+    var name = document.getElementById('clientName').value.trim();
+    var email = document.getElementById('clientEmail').value.trim();
+    var phone = document.getElementById('clientPhone').value.trim();
+    var status = document.getElementById('clientStatus').value;
+    var notes = document.getElementById('clientNotes').value.trim();
+    if(!name){alert('El nombre es obligatorio');return;}
+    if(editingClientId){
+        var idx = clients.findIndex(function(c){return c.id===editingClientId;});
+        if(idx>-1){clients[idx]={id:editingClientId,name:name,email:email,phone:phone,status:status,notes:notes};}
+    } else {
+        var newId = clients.length ? Math.max.apply(null,clients.map(function(c){return c.id;}))+1 : 1;
+        clients.push({id:newId,name:name,email:email,phone:phone,status:status,notes:notes});
+    }
+    setData('clients',clients);
+    document.getElementById('clientModal').classList.remove('active');
+    renderClients(); renderDashboard(); updateCaseClientSelect();
+});
+
+window.editClient = function(id){
+    var c = clients.find(function(cl){return cl.id===id;});
+    if(!c) return;
+    editingClientId = id;
+    document.getElementById('clientModalTitle').textContent='Editar Cliente';
+    document.getElementById('clientName').value=c.name;
+    document.getElementById('clientEmail').value=c.email;
+    document.getElementById('clientPhone').value=c.phone;
+    document.getElementById('clientStatus').value=c.status;
+    document.getElementById('clientNotes').value=c.notes||'';
+    document.getElementById('clientModal').classList.add('active');
+};
+
+window.deleteClient = function(id){
+    if(!confirm('Eliminar este cliente?')) return;
+    clients = clients.filter(function(c){return c.id!==id;});
+    setData('clients',clients);
+    renderClients(); renderDashboard(); updateCaseClientSelect();
+};
+
+/* ===== CASES CRUD ===== */
+function updateCaseClientSelect(){
+    var sel = document.getElementById('caseClient');
+    sel.innerHTML = '<option value="">Seleccionar cliente</option>';
+    clients.forEach(function(c){ sel.innerHTML += '<option value="'+c.id+'">'+c.name+'</option>'; });
+}
+
+function renderCases(){
+    updateCaseClientSelect();
+    var tbody = document.getElementById('casesTable');
+    var html = '';
+    cases.forEach(function(cs){
+        var cl = clients.find(function(c){return c.id===cs.clientId;});
+        var name = cl ? cl.name : 'N/A';
+        var statusText = {active:'Activo',pending:'Pendiente',urgent:'Urgente',closed:'Cerrado'}[cs.status]||cs.status;
+        html += '<tr><td><strong style="color:var(--white)">'+cs.title+'</strong></td><td>'+name+'</td><td>'+cs.type+'</td><td><span class="status-badge '+cs.status+'">'+statusText+'</span></td><td><div class="action-btns"><button onclick="editCase('+cs.id+')" title="Editar"><i class="fas fa-edit"></i></button><button class="del" onclick="deleteCase('+cs.id+')" title="Eliminar"><i class="fas fa-trash"></i></button></div></td></tr>';
+    });
+    if(!html) html='<tr><td colspan="5" style="text-align:center;color:var(--g6);padding:2rem">No hay casos registrados</td></tr>';
+    tbody.innerHTML = html;
+}
+
+document.getElementById('addCaseBtn').addEventListener('click', function(){
+    editingCaseId = null;
+    document.getElementById('caseModalTitle').textContent='Nuevo Caso';
+    document.getElementById('caseTitle').value='';
+    document.getElementById('caseClient').value='';
+    document.getElementById('caseType').value='Civil';
+    document.getElementById('caseStatus').value='active';
+    document.getElementById('caseDesc').value='';
+    document.getElementById('caseModal').classList.add('active');
+});
+
+document.getElementById('cancelCaseBtn').addEventListener('click', function(){ document.getElementById('caseModal').classList.remove('active'); });
+document.getElementById('caseModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('active'); });
+
+document.getElementById('saveCaseBtn').addEventListener('click', function(){
+    var title = document.getElementById('caseTitle').value.trim();
+    var clientId = parseInt(document.getElementById('caseClient').value);
+    var type = document.getElementById('caseType').value;
+    var status = document.getElementById('caseStatus').value;
+    var desc = document.getElementById('caseDesc').value.trim();
+    if(!title){alert('El titulo es obligatorio');return;}
+    if(editingCaseId){
+        var idx = cases.findIndex(function(c){return c.id===editingCaseId;});
+        if(idx>-1){cases[idx]={id:editingCaseId,title:title,clientId:clientId,type:type,status:status,desc:desc};}
+    } else {
+        var newId = cases.length ? Math.max.apply(null,cases.map(function(c){return c.id;}))+1 : 1;
+        cases.push({id:newId,title:title,clientId:clientId,type:type,status:status,desc:desc});
+    }
+    setData('cases',cases);
+    document.getElementById('caseModal').classList.remove('active');
+    renderCases(); renderDashboard();
+});
+
+window.editCase = function(id){
+    var cs = cases.find(function(c){return c.id===id;});
+    if(!cs) return;
+    editingCaseId = id;
+    document.getElementById('caseModalTitle').textContent='Editar Caso';
+    document.getElementById('caseTitle').value=cs.title;
+    document.getElementById('caseClient').value=cs.clientId||'';
+    document.getElementById('caseType').value=cs.type;
+    document.getElementById('caseStatus').value=cs.status;
+    document.getElementById('caseDesc').value=cs.desc||'';
+    document.getElementById('caseModal').classList.add('active');
+};
+
+window.deleteCase = function(id){
+    if(!confirm('Eliminar este caso?')) return;
+    cases = cases.filter(function(c){return c.id!==id;});
+    setData('cases',cases);
+    renderCases(); renderDashboard();
+};
+
+/* ===== CALENDAR ===== */
+function renderCalendar(){
+    var now = new Date();
+    if(calMonth===undefined){ calMonth=now.getMonth(); calYear=now.getFullYear(); }
+    var months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    document.getElementById('calMonthYear').textContent = months[calMonth]+' '+calYear;
+    var grid = document.getElementById('calGrid');
+    var days=['Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b','Dom'];
+    var html='';
+    days.forEach(function(d){ html+='<div class="cal-day-name">'+d+'</div>'; });
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    firstDay = firstDay===0?6:firstDay-1;
+    var daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+    var prevDays = new Date(calYear, calMonth, 0).getDate();
+    var today = now.getDate();
+    var isCurrentMonth = (now.getMonth()===calMonth && now.getFullYear()===calYear);
+    for(var i=firstDay-1;i>=0;i--){ html+='<div class="cal-day other">'+(prevDays-i)+'</div>'; }
+    for(var d=1;d<=daysInMonth;d++){
+        var cls='cal-day';
+        if(isCurrentMonth && d===today) cls+=' today';
+        var hasEv = calEvents.some(function(e){return e.day===d;});
+        if(hasEv) cls+=' has-event';
+        html+='<div class="'+cls+'">'+d+'</div>';
+    }
+    var totalCells = firstDay + daysInMonth;
+    var remaining = (7 - (totalCells % 7)) % 7;
+    for(var r=1;r<=remaining;r++){ html+='<div class="cal-day other">'+r+'</div>'; }
+    grid.innerHTML = html;
+    var eventsHtml='';
+    calEvents.forEach(function(ev){
+        eventsHtml+='<div class="cal-event"><span class="cal-event-time">'+ev.time+'</span><span class="cal-event-title">'+ev.title+' (D\u00eda '+ev.day+')</span></div>';
+    });
+    document.getElementById('calEvents').innerHTML = eventsHtml;
+}
+
+document.getElementById('calPrev').addEventListener('click', function(){ calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCalendar(); });
+document.getElementById('calNext').addEventListener('click', function(){ calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); });
+document.getElementById('calToday').addEventListener('click', function(){ var n=new Date(); calMonth=n.getMonth(); calYear=n.getFullYear(); renderCalendar(); });
+
+/* ===== DOCUMENTS ===== */
+function renderDocuments(){
+    var grid = document.getElementById('docGrid');
+    var icons = {pdf:'fas fa-file-pdf',doc:'fas fa-file-word',xls:'fas fa-file-excel',img:'fas fa-file-image'};
+    var html='';
+    sampleDocs.forEach(function(doc){
+        html+='<div class="doc-card"><div class="doc-icon '+doc.type+'"><i class="'+icons[doc.type]+'"></i></div><h4>'+doc.name+'</h4><p>'+doc.date+' &middot; '+doc.size+'</p></div>';
+    });
+    grid.innerHTML = html;
+}
+
+/* ===== GLOBAL SEARCH ===== */
+document.getElementById('globalSearch').addEventListener('input', function(){
+    var q = this.value.toLowerCase();
+    if(!q){ renderClients(); renderCases(); return; }
+    var ctb = document.getElementById('clientsTable');
+    if(ctb){
+        var rows = ctb.querySelectorAll('tr');
+        rows.forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none'; });
+    }
+    var csb = document.getElementById('casesTable');
+    if(csb){
+        var rows2 = csb.querySelectorAll('tr');
+        rows2.forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none'; });
+    }
+});
+
+})();
+</script>
+</body>
+</html>

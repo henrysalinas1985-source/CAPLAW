@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Abogado | Tu Defensa Legal de Confianza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-icon"><i class="fas fa-balance-scale"></i></div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo"><i class="fas fa-gavel"></i><span>Felipe <strong>Abogado</strong></span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                <li><a href="#about" class="nav-link">Sobre M&iacute;</a></li>
+                <li><a href="#services" class="nav-link">Servicios</a></li>
+                <li><a href="#stats" class="nav-link">Resultados</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonios</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn-app"><i class="fas fa-th-large"></i> Mi Panel</a>
+                <a href="#contact" class="btn-cta-nav">Consulta Gratis</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-bg-animation">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+            <div class="floating-shape shape-5"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">Abogado Colegiado N&deg; 45.892</div>
+            <h1 class="hero-title animate-on-scroll">Justicia y <span class="gold-text">Excelencia</span> Legal a Tu Alcance</h1>
+            <p class="hero-subtitle animate-on-scroll">M&aacute;s de 15 a&ntilde;os defendiendo los derechos de mis clientes con dedicaci&oacute;n, integridad y resultados comprobados.</p>
+            <div class="hero-buttons animate-on-scroll">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-phone-alt"></i> Consulta Gratuita</a>
+                <a href="#services" class="btn btn-outline"><i class="fas fa-briefcase"></i> Mis Servicios</a>
+            </div>
+            <div class="hero-trust animate-on-scroll">
+                <div class="trust-item"><i class="fas fa-shield-alt"></i><span>+500 Casos Ganados</span></div>
+                <div class="trust-item"><i class="fas fa-star"></i><span>4.9 Valoraci&oacute;n</span></div>
+                <div class="trust-item"><i class="fas fa-clock"></i><span>Respuesta 24h</span></div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator"><span></span></a>
+    </section>
+
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <div class="about-img-wrapper">
+                        <div class="about-img-placeholder"><i class="fas fa-user-tie"></i></div>
+                        <div class="about-experience-badge"><span class="exp-number">15+</span><span class="exp-text">A&ntilde;os de Experiencia</span></div>
+                    </div>
+                </div>
+                <div class="about-content animate-on-scroll">
+                    <div class="section-label">Sobre M&iacute;</div>
+                    <h2 class="section-title">Felipe Abogado</h2>
+                    <p class="about-lead">Licenciado en Derecho por la Universidad Complutense de Madrid, con especializaci&oacute;n en Derecho Civil, Penal y Mercantil.</p>
+                    <p>Con m&aacute;s de 15 a&ntilde;os de experiencia en el ejercicio de la abogac&iacute;a, me he dedicado a ofrecer un servicio legal personalizado y de la m&aacute;s alta calidad. Mi compromiso es defender los derechos de cada cliente con la m&aacute;xima dedicaci&oacute;n y profesionalismo.</p>
+                    <p>Creo firmemente que cada persona merece una representaci&oacute;n legal excepcional, independientemente de la complejidad de su caso. Mi enfoque combina un profundo conocimiento jur&iacute;dico con una estrategia pr&aacute;ctica orientada a resultados.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Consulta inicial gratuita</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Atenci&oacute;n personalizada</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Honorarios transparentes</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Disponibilidad 24/7</span></div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Cont&aacute;ctame</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">Servicios Legales</div>
+                <h2 class="section-title">&#191;C&oacute;mo Puedo Ayudarte?</h2>
+                <p class="section-desc">Ofrezco una amplia gama de servicios legales adaptados a tus necesidades espec&iacute;ficas.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Derecho Civil</h3>
+                    <p>Contratos, herencias, reclamaciones de propiedad, responsabilidad civil y disputas entre particulares.</p>
+                    <ul class="service-list"><li>Contratos y obligaciones</li><li>Herencias y sucesiones</li><li>Propiedad y arrendamientos</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-gavel"></i></div>
+                    <h3>Derecho Penal</h3>
+                    <p>Defensa en procedimientos penales, delitos econ&oacute;micos, tr&aacute;fico y violencia de g&eacute;nero.</p>
+                    <ul class="service-list"><li>Defensa penal integral</li><li>Delitos econ&oacute;micos</li><li>Recursos y apelaciones</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Derecho Mercantil</h3>
+                    <p>Constituci&oacute;n de empresas, fusiones, contratos comerciales y propiedad intelectual.</p>
+                    <ul class="service-list"><li>Constituci&oacute;n de sociedades</li><li>Contratos mercantiles</li><li>Propiedad intelectual</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-users"></i></div>
+                    <h3>Derecho Familiar</h3>
+                    <p>Divorcios, custodia de menores, pensiones alimenticias y acuerdos prenupciales.</p>
+                    <ul class="service-list"><li>Divorcios y separaciones</li><li>Custodia y visitas</li><li>Pensiones alimenticias</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Derecho Laboral</h3>
+                    <p>Despidos, reclamaciones salariales, acoso laboral y negociaci&oacute;n colectiva.</p>
+                    <ul class="service-list"><li>Despidos improcedentes</li><li>Reclamaciones salariales</li><li>Acoso laboral</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Derecho Administrativo</h3>
+                    <p>Recursos administrativos, licencias, sanciones y contrataci&oacute;n p&uacute;blica.</p>
+                    <ul class="service-list"><li>Recursos administrativos</li><li>Licencias y permisos</li><li>Sanciones administrativas</li></ul>
+                    <a href="#contact" class="service-link">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="stats">
+        <div class="stats-overlay"></div>
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Casos Ganados</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="750">0</div>
+                    <div class="stat-label">Clientes Satisfechos</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">A&ntilde;os de Experiencia</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-icon"><i class="fas fa-percent"></i></div>
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Tasa de &Eacute;xito</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">Testimonios</div>
+                <h2 class="section-title">Lo Que Dicen Mis Clientes</h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="testimonial-text">"Felipe llev&oacute; mi caso de divorcio con una sensibilidad y profesionalismo excepcionales. Siempre estuvo disponible para resolver mis dudas y el resultado fue mejor de lo esperado."</p>
+                        <div class="testimonial-author"><div class="author-avatar"><i class="fas fa-user"></i></div><div><strong>Mar&iacute;a Garc&iacute;a</strong><span>Derecho Familiar</span></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="testimonial-text">"Gracias a Felipe recuper&eacute; la indemnizaci&oacute;n que me correspond&iacute;a tras un despido improcedente. Su conocimiento del derecho laboral es impresionante."</p>
+                        <div class="testimonial-author"><div class="author-avatar"><i class="fas fa-user"></i></div><div><strong>Carlos Rodr&iacute;guez</strong><span>Derecho Laboral</span></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="testimonial-text">"Un abogado de confianza que realmente se preocupa por sus clientes. Resolvi&oacute; mi problema de herencia de forma r&aacute;pida y eficiente. Totalmente recomendado."</p>
+                        <div class="testimonial-author"><div class="author-avatar"><i class="fas fa-user"></i></div><div><strong>Ana Mart&iacute;nez</strong><span>Derecho Civil</span></div></div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="test-prev" id="testPrev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="testimonial-dots" id="testimonialDots"></div>
+                    <button class="test-next" id="testNext"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">Preguntas Frecuentes</div>
+                <h2 class="section-title">Resuelve Tus Dudas</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question"><span>&#191;Cu&aacute;nto cuesta la primera consulta?</span><i class="fas fa-plus"></i></button>
+                    <div class="faq-answer"><p>La primera consulta es completamente gratuita y sin compromiso. En ella evaluaremos tu caso y te informaremos sobre las opciones legales disponibles y los costes estimados del proceso.</p></div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question"><span>&#191;Cu&aacute;nto tiempo tarda en resolverse un caso?</span><i class="fas fa-plus"></i></button>
+                    <div class="faq-answer"><p>El tiempo var&iacute;a seg&uacute;n la complejidad del caso. Un asunto sencillo puede resolverse en semanas, mientras que un litigio complejo puede llevar meses. Siempre te mantendr&eacute; informado del progreso.</p></div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question"><span>&#191;Trabaja con casos fuera de Madrid?</span><i class="fas fa-plus"></i></button>
+                    <div class="faq-answer"><p>S&iacute;, atiendo casos en toda Espa&ntilde;a. Gracias a las herramientas digitales, puedo gestionar tu caso de forma remota con la misma eficacia, y me desplazo cuando es necesario.</p></div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question"><span>&#191;C&oacute;mo se establecen los honorarios?</span><i class="fas fa-plus"></i></button>
+                    <div class="faq-answer"><p>Mis honorarios son transparentes y se acuerdan antes de iniciar cualquier gesti&oacute;n. Ofrezco diferentes modalidades: precio cerrado, por horas o &eacute;xito en el resultado, seg&uacute;n el tipo de caso.</p></div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question"><span>&#191;Qu&eacute; documentos necesito para la primera consulta?</span><i class="fas fa-plus"></i></button>
+                    <div class="faq-answer"><p>Trae toda la documentaci&oacute;n relacionada con tu caso: contratos, notificaciones, sentencias previas, correspondencia relevante. Si no tienes todo, no te preocupes, te indicar&eacute; qu&eacute; necesitamos.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">Contacto</div>
+                <h2 class="section-title">Hablemos de Tu Caso</h2>
+                <p class="section-desc">Completa el formulario y me pondr&eacute; en contacto contigo en menos de 24 horas.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <div class="contact-card">
+                        <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Direcci&oacute;n</h4><p>Calle Gran V&iacute;a 28, Planta 5<br>28013 Madrid, Espa&ntilde;a</p></div></div>
+                        <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div><h4>Tel&eacute;fono</h4><p>+34 912 345 678<br>+34 600 123 456</p></div></div>
+                        <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>felipe@abogado.es<br>consultas@felipeabogado.es</p></div></div>
+                        <div class="contact-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><h4>Horario</h4><p>Lunes - Viernes: 9:00 - 20:00<br>S&aacute;bados: 10:00 - 14:00</p></div></div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form animate-on-scroll" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="name">Nombre Completo</label><input type="text" id="name" name="name" required placeholder="Tu nombre"></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required placeholder="tu@email.com"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="phone">Tel&eacute;fono</label><input type="tel" id="phone" name="phone" placeholder="+34 600 000 000"></div>
+                        <div class="form-group"><label for="service">Servicio</label><select id="service" name="service"><option value="">Selecciona un servicio</option><option value="civil">Derecho Civil</option><option value="penal">Derecho Penal</option><option value="mercantil">Derecho Mercantil</option><option value="familiar">Derecho Familiar</option><option value="laboral">Derecho Laboral</option><option value="admin">Derecho Administrativo</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="message">Mensaje</label><textarea id="message" name="message" rows="5" required placeholder="Describe brevemente tu caso..."></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Enviar Consulta</button>
+                    <div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i><p>Mensaje enviado correctamente. Me pondr&eacute; en contacto contigo pronto.</p></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo"><i class="fas fa-gavel"></i><span>Felipe <strong>Abogado</strong></span></a>
+                    <p>Defensa legal profesional con m&aacute;s de 15 a&ntilde;os de experiencia. Tu confianza es mi mayor compromiso.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Servicios</h4>
+                    <ul><li><a href="#services">Derecho Civil</a></li><li><a href="#services">Derecho Penal</a></li><li><a href="#services">Derecho Mercantil</a></li><li><a href="#services">Derecho Familiar</a></li></ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces</h4>
+                    <ul><li><a href="#about">Sobre M&iacute;</a></li><li><a href="#testimonials">Testimonios</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contacto</a></li></ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul><li><a href="#">Aviso Legal</a></li><li><a href="#">Pol&iacute;tica de Privacidad</a></li><li><a href="#">Cookies</a></li><li><a href="dashboard.html">Panel de Gesti&oacute;n</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Felipe Abogado. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34600123456" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="main.js"></script>
+    <script src="animations.js"></script>
+</body>
+</html>
